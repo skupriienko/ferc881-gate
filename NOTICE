@@ -1,0 +1,9 @@
+ferc-xbrl-order881-gate
+Copyright 2026 Serhii Kupriienko
+
+This product includes software developed for US FERC eForms XBRL
+(Forms 1/2/6/60/714) and FERC Order 881 TROLIE Ambient-Adjusted
+Transmission Line Rating (AAR) pre-flight validation.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE) for the open-source core,
+with optional Commercial License terms (see LICENSE-COMMERCIAL.md) for enterprise deployments.
