@@ -8,8 +8,8 @@ from pathlib import Path
 
 from conftest import VALID_EFORMS_XBRL, build_valid_aar_payload
 
-from ferc_xbrl_order881_gate.cli import main as cli_main
-from ferc_xbrl_order881_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from ferc881_gate.cli import main as cli_main
+from ferc881_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_end_to_end(tmp_path: Path, capsys: object) -> None:

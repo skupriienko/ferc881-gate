@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from conftest import VALID_EFORMS_XBRL, build_valid_aar_payload
 
-from ferc_xbrl_order881_gate import (
+from ferc881_gate import (
     SUPPORTED_FERC_FORMS,
     FercEformsValidator,
     Order881TrolieValidator,

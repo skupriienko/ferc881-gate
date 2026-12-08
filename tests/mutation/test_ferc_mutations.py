@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from conftest import VALID_EFORMS_XBRL, build_valid_aar_payload
 
-from ferc_xbrl_order881_gate import FercEformsValidator, Order881TrolieValidator
+from ferc881_gate import FercEformsValidator, Order881TrolieValidator
 
 
 @pytest.mark.parametrize(

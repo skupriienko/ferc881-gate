@@ -1,4 +1,4 @@
-"""CLI entrypoint for ferc-xbrl-order881-gate."""
+"""CLI entrypoint for ferc881-gate."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from .license_guard import check_license
 from .models import FERC_RULES, ValidationReport
 from .order881_trolie import MIN_ORDER881_HORIZON_HOURS, Order881TrolieValidator
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 _SELFTEST_XBRL = """<?xml version="1.0" encoding="UTF-8"?>
 <xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:ferc="http://ferc.gov/form1">
@@ -85,7 +85,7 @@ def _print_report(report: ValidationReport, *, as_json: bool) -> int:
 def main(argv: list[str] | None = None) -> int:
     """Run the FERC eForms XBRL & Order 881 TROLIE CLI."""
     parser = argparse.ArgumentParser(
-        prog="ferc-xbrl-order881-gate",
+        prog="ferc881-gate",
         description="US FERC eForms XBRL & Order 881 TROLIE AAR Pre-Flight Gate",
     )
     sub = parser.add_subparsers(dest="command", required=True)
@@ -151,11 +151,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "version":
         lic = check_license()
-        payload = {"name": "ferc-xbrl-order881-gate", "version": VERSION, "license": lic.to_dict()}
+        payload = {"name": "ferc881-gate", "version": VERSION, "license": lic.to_dict()}
         if args.json:
             print(json.dumps(payload, indent=2))
         else:
-            print(f"ferc-xbrl-order881-gate {VERSION} ({lic.tier})")
+            print(f"ferc881-gate {VERSION} ({lic.tier})")
         return 0
 
     return 1

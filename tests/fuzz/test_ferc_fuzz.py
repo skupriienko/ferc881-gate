@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import random
 
-from ferc_xbrl_order881_gate import FercEformsValidator, Order881TrolieValidator
-from ferc_xbrl_order881_gate.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
+from ferc881_gate import FercEformsValidator, Order881TrolieValidator
+from ferc881_gate.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
 
 
 def test_fuzz_xbrl_and_aar_bytes_never_raise() -> None:

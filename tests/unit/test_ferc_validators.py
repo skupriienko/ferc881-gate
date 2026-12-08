@@ -7,7 +7,7 @@ import hmac
 
 from conftest import VALID_EFORMS_XBRL, build_valid_aar_payload
 
-from ferc_xbrl_order881_gate import (
+from ferc881_gate import (
     FercEformsValidator,
     Order881TrolieValidator,
     check_license,

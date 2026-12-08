@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ferc_xbrl_order881_gate import MIN_ORDER881_HORIZON_HOURS
+from ferc881_gate import MIN_ORDER881_HORIZON_HOURS
 
 VALID_EFORMS_XBRL = """<?xml version="1.0" encoding="UTF-8"?>
 <xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:ferc="http://ferc.gov/form1">

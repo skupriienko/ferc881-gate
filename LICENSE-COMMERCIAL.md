@@ -1,6 +1,6 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`ferc-xbrl-order881-gate`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`ferc881-gate`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`Apache-2.0`**, [`LICENSE`](LICENSE)) with a commercial **Enterprise Energy & RegTech License** for organizations with >= 200 employees or automated ISO/RTO TROLIE & FERC eForms pipelines.
 

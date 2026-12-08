@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ferc-xbrl-order881-gate"
-version = "1.0.0"
-description = "Zero-dependency US FERC eForms XBRL Filing (Form 1/2/6/60/714) & FERC Order 881 TROLIE Ambient-Adjusted Transmission Line Rating (AAR) Pre-Flight Gate"
+name = "ferc881-gate"
+version = "1.0.1"
+description = "Prevent FERC eForms XBRL rejections and Order 881 transmission-rating compliance gaps. Validates Form 1/2/6/60/714 filings and TROLIE Ambient-Adjusted Rating (AAR) 240-hour horizon curves."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -50,19 +50,19 @@ dev = [
 ]
 
 [project.scripts]
-ferc-xbrl-order881-gate = "ferc_xbrl_order881_gate.cli:main"
-ferc-xbrl-order881-gate-mcp = "ferc_xbrl_order881_gate.mcp_server:main"
+ferc881-gate = "ferc881_gate.cli:main"
+ferc881-gate-mcp = "ferc881_gate.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/ferc-xbrl-order881-gate"
-Repository = "https://github.com/skupriienko/ferc-xbrl-order881-gate.git"
-Issues = "https://github.com/skupriienko/ferc-xbrl-order881-gate/issues"
+Homepage = "https://github.com/skupriienko/ferc881-gate"
+Repository = "https://github.com/skupriienko/ferc881-gate.git"
+Issues = "https://github.com/skupriienko/ferc881-gate/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-ferc_xbrl_order881_gate = ["py.typed"]
+ferc881_gate = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -85,3 +85,7 @@ python_version = "3.11"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/ferc881_gate"]
+tests_dir = ["tests"]

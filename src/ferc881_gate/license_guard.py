@@ -1,4 +1,4 @@
-"""Dual-contour license guard for ferc-xbrl-order881-gate (Apache-2.0 / Commercial)."""
+"""Dual-contour license guard for ferc881-gate (Apache-2.0 / Commercial)."""
 
 from __future__ import annotations
 

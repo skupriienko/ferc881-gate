@@ -1,31 +1,47 @@
-# US FERC eForms XBRL & Order 881 TROLIE Gate (`ferc-xbrl-order881-gate`)
+# `ferc881-gate`
 
-[![OSS License](https://img.shields.io/static/v1?label=OSS%20License&message=Apache-2.0&color=blue)](LICENSE)
-[![Commercial License](https://img.shields.io/static/v1?label=Commercial&message=Enterprise&color=purple)](LICENSE-COMMERCIAL.md)
-[![Python](https://img.shields.io/static/v1?label=Python&message=3.11%2B&color=blue)](pyproject.toml)
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
-Zero-dependency pre-flight validator for **US FERC eForms XBRL** filings (**Form 1, 2, 6, 60, 714**) and **FERC Order 881 TROLIE** Ambient-Adjusted Transmission Line Rating (**AAR**) schedules.
+**FERC eForms XBRL & Order 881 TROLIE AAR Gate** — Prevent FERC eForms XBRL rejections and Order 881 transmission-rating compliance gaps. Validates Form 1/2/6/60/714 filings and TROLIE Ambient-Adjusted Rating (AAR) 240-hour horizon curves.
 
-## Features
+## Why This Exists
 
-- **Zero Third-Party Runtime Dependencies**: Pure Python 3.11+ standard library (`dependencies = []`).
-- **FERC eForms XBRL Integrity**:
-  - XXE-safe XML parsing (`<!DOCTYPE` / `<!ENTITY` rejected).
-  - Validates supported FERC forms (`1`, `1-F`, `2`, `2-A`, `6`, `60`, `714`) and schedule/fact presence.
-  - Verifies `context` entity identifier (FERC CID `C\d{6}` or LEI), `period` (`instant` or `startDate`/`endDate` with `end >= start`), `unitRef` resolution for numeric facts, and `decimals` attribute validity.
-- **FERC Order 881 TROLIE AAR Gate**:
-  - Forecast horizon validation: Order 881 requires at least a **240-hour** (10-day) hourly AAR lookahead (`>= 240` hourly intervals).
-  - Limit hierarchy & seasonal emergency limits: `normal <= emergency <= loadDump` (or `normal <= longTermEmergency <= shortTermEmergency <= drasticAction`) for every interval and season.
-  - Temperature-to-MVA curve monotonicity: as ambient temperature (`degF` / `degC`) increases, conductor thermal rating (`MVA` / `amps`) must be non-increasing (`rating[i] >= rating[i+1]`).
-- **CLI (`ferc-xbrl-order881-gate`)**: `audit`, `validate`, `audit-aar`, `inspect`, `rules`, `selftest`, `version` with `--json`.
-- **MCP 2026-07-28 Stdio Server (`ferc-xbrl-order881-gate-mcp`)**: JSON-RPC 2.0 over stdio with 4 MiB frame guard and 5 domain tools.
+Electric utilities and transmission operators risk FERC eCollection rejections and Order 881 audit findings when XBRL filings miss taxonomy facts or TROLIE AAR curves drop below the 240-hour forecast horizon or violate monotonicity.
 
-## Quickstart
+## Quickstart & Verified Examples
+
+Install editable or from source in Python 3.11+:
 
 ```bash
-ferc-xbrl-order881-gate selftest --json
-ferc-xbrl-order881-gate audit path/to/form1.xml --json
-ferc-xbrl-order881-gate audit-aar path/to/trolie_aar.json --json
-ferc-xbrl-order881-gate rules --json
-ferc-xbrl-order881-gate-mcp
+pip install -e .
+ferc881-gate selftest --json
+python examples/quickstart.py
 ```
+
+Key capabilities:
+
+- **Zero Runtime Python Dependencies:** Runs on Python `>=3.11` standard library.
+- **Deterministic Validation:** Repeatable pass/fail outputs suited for CI/CD gates and pre-flight audits.
+- **MCP Server (`ferc881-gate-mcp`):** Exposes deterministic validation tools over stdio MCP.
+
+## Technical Architecture & Specialist Reference
+
+See [docs/spec.md](docs/spec.md) for the full technical specification, schema rules, and exit codes.
+
+- `src/ferc881_gate/__init__.py`: Public Python API (13 exported symbols).
+- `src/ferc881_gate/cli.py`: CLI entrypoint supporting `audit-aar, inspect, rules, selftest, version` subcommands.
+- `src/ferc881_gate/mcp_server.py`: Stdio MCP server entrypoint (`ferc881-gate-mcp`).
+- `examples/quickstart.py`: Runnable end-to-end verification script.
+- `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## When NOT to Use
+
+- **Not a FERC eCollection Submitter:** Validates XBRL and TROLIE payloads locally; it does not upload filings to FERC portals.
+- **Not a Real-Time EMS/SCADA Engine:** Audits rating curves and horizon rules rather than computing thermal conductor physics.
+- **Not a Weather Forecast Provider:** Consumes ambient temperature/rating points supplied by your EMS or weather vendor.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

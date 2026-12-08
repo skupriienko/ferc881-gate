@@ -13,7 +13,7 @@ from .order881_trolie import Order881TrolieValidator, validate_temperature_curve
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB stdio frame guard
-SERVER_NAME = "ferc-xbrl-order881-gate"
+SERVER_NAME = "ferc881-gate"
 SERVER_VERSION = "1.0.0"
 
 _TOOLS: list[dict[str, Any]] = [
@@ -246,7 +246,7 @@ def serve_stdio(stdin: BinaryIO | None = None, stdout: BinaryIO | None = None) -
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entrypoint for ferc-xbrl-order881-gate-mcp."""
+    """Entrypoint for ferc881-gate-mcp."""
     _ = argv
     return serve_stdio()
 
