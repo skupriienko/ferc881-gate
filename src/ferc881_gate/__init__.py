@@ -21,4 +21,4 @@ __all__ = [
     "validate_temperature_curve",
 ]
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"

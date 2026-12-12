@@ -13,7 +13,7 @@ from .license_guard import check_license
 from .models import FERC_RULES, ValidationReport
 from .order881_trolie import MIN_ORDER881_HORIZON_HOURS, Order881TrolieValidator
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 _SELFTEST_XBRL = """<?xml version="1.0" encoding="UTF-8"?>
 <xbrli:xbrl xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:ferc="http://ferc.gov/form1">
