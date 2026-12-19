@@ -35,13 +35,9 @@ def test_valid_order881_aar_passes() -> None:
 
 
 def test_temperature_curve_validation() -> None:
-    ok, _ = validate_temperature_curve(
-        [{"temp_f": 32.0, "rating_mva": 450.0}, {"temp_f": 95.0, "rating_mva": 370.0}]
-    )
+    ok, _ = validate_temperature_curve([{"temp_f": 32.0, "rating_mva": 450.0}, {"temp_f": 95.0, "rating_mva": 370.0}])
     assert ok is True
-    bad, _ = validate_temperature_curve(
-        [{"temp_f": 32.0, "rating_mva": 370.0}, {"temp_f": 95.0, "rating_mva": 450.0}]
-    )
+    bad, _ = validate_temperature_curve([{"temp_f": 32.0, "rating_mva": 370.0}, {"temp_f": 95.0, "rating_mva": 450.0}])
     assert bad is False
 
 

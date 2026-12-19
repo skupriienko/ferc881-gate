@@ -108,7 +108,7 @@ class FercEformsValidator:
             )
 
         try:
-            root = ET.fromstring(text)  # noqa: S314
+            root = ET.fromstring(text)  # noqa: S314  # nosec B314
         except ET.ParseError as exc:
             return ValidationReport(
                 valid=False,

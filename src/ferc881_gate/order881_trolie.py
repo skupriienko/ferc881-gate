@@ -100,8 +100,7 @@ class Order881TrolieValidator:
                     location="hourly_ratings",
                     value=str(count),
                     message=(
-                        f"FERC Order 881 requires >= {MIN_ORDER881_HORIZON_HOURS} hourly AAR intervals; "
-                        f"found {count}."
+                        f"FERC Order 881 requires >= {MIN_ORDER881_HORIZON_HOURS} hourly AAR intervals; found {count}."
                     ),
                 )
             )

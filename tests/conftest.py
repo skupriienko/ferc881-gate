@@ -33,8 +33,7 @@ def build_valid_aar_payload() -> dict[str, Any]:
     return {
         "segment_id": "SEG-345KV-ALPHA",
         "hourly_ratings": [
-            {"normal": 400.0, "emergency": 460.0, "load_dump": 510.0}
-            for _ in range(MIN_ORDER881_HORIZON_HOURS)
+            {"normal": 400.0, "emergency": 460.0, "load_dump": 510.0} for _ in range(MIN_ORDER881_HORIZON_HOURS)
         ],
         "seasonal_ratings": {
             "summer": {"normal": 380.0, "emergency": 440.0, "load_dump": 490.0},
